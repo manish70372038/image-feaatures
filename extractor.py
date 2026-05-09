@@ -7,8 +7,7 @@ from utils import resize_image
 load_dotenv()
 
 API_KEY = os.getenv("HF_API_KEY")
-API_URL = "https://router.huggingface.co/hf-inference/models/facebook/detr-resnet-50"
-
+API_URL = "https://router.huggingface.co/hf-inference/models/google/vit-base-patch16-224"
 def extract_features(file):
     headers = {
     "Authorization": f"Bearer {API_KEY}",
