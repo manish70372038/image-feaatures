@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Feature Extractor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+
+        <div class="header">
+            <div class="logo-pill">
+                <span class="dot"></span>
+                Feature AI
+            </div>
+            <h1>Feature Extractor</h1>
+            <p class="subtitle">Upload Image -AI give features</p>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <div class="upload-icon-wrap">⚡</div>
+            <h3>Drop Here Image</h3>
+            <p>PNG, JPG, WEBP — Any image running</p>
+            <button class="btn-upload"
+                onclick="document.getElementById('imageInput').click()">
+                📂 &nbsp;Choose image 
+            </button>
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <div class="preview-card">
+                <div class="preview-img-wrap">
+                    <img id="preview" src="" alt="Preview">
+                </div>
+                <div class="preview-info">
+                    <span class="file-name" id="fileName">image.jpg</span>
+                    <button class="change-btn"
+                        onclick="document.getElementById('imageInput').click()">
+                        Change
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-extract" id="extractBtn" onclick="extractFeatures()">
+            ⚡ &nbsp;Extract the Features
+        </button>
+
+        <div class="loading" id="loading">
+            <div class="spinner-wrap">
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+            </div>
+            <p>Analayse the  Ai image </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Classes</div>
+                <div class="stat-value" id="statDimensions">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Top Confidence</div>
+                <div class="stat-value green" id="statTopValue">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Model</div>
+                <div class="stat-value small" id="statModel">—</div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <span class="results-title">Top Predictions</span>
+                <span class="results-badge">Top 5 shown</span>
+            </div>
+            <div id="featureList"></div>
+            <div class="chart-box">
+                <div class="results-header">
+                    <span class="results-title">Confidence Chart</span>
+                </div>
+                <canvas id="featureChart" height="180"></canvas>
+            </div>
+        </div>
+
+        <button class="btn-download" id="downloadBtn" onclick="downloadJSON()">
+            ⬇ &nbsp;Download data features (.json)
+        </button>
+
+    </div>
+
+    <script src="/static/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
